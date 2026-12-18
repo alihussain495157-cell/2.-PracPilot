@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}PracPilot{% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/responsive.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <h2>PracPilot<span>.</span></h2>
+                <p>Academic Companion</p>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="{{ url_for('dashboard') }}"
+                   class="nav-link active">
+                    Dashboard
+                </a>
+
+                <a href="{{ url_for('subjects') }}" class="nav-link">
+                  Subjects
+                </a>
+
+                <a href="{{ url_for('practicals') }}" class="nav-link">
+                  Practicals
+                </a>
+
+               <a href="{{ url_for('viva') }}" class="nav-link">
+                 Viva
+              </a>
+
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="user-info">
+                    <strong>{{ user.full_name }}</strong>
+                    <small>{{ user.email }}</small>
+                </div>
+
+                <form action="{{ url_for('logout') }}"
+                      method="POST">
+
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <button type="submit"
+                            class="logout-button">
+                        Logout
+                    </button>
+
+                </form>
+
+            </div>
+
+        </aside>
+
+        <main class="main-content">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% for category, message in messages %}
+
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

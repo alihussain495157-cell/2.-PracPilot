@@ -1,0 +1,69 @@
+
+{% extends "layout.html" %}
+
+{% block title %}
+Add Viva Question | PracPilot
+{% endblock %}
+
+{% block content %}
+
+<header class="dashboard-header">
+
+    <div>
+        <p class="eyebrow">VIVA PREPARATION</p>
+
+        <h1>Add Viva Question</h1>
+
+        <p class="subtitle">
+            Practical: {{ practical.title }}
+        </p>
+    </div>
+
+</header>
+
+
+<section class="dashboard-section">
+
+    <div class="action-card">
+
+        <form method="POST">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+
+            <label>Question</label>
+
+            <textarea
+                name="question"
+                rows="4"
+                placeholder="Write your viva question"
+                required
+            ></textarea>
+
+            <br><br>
+
+            <label>Answer</label>
+
+            <textarea
+                name="answer"
+                rows="5"
+                placeholder="Write the answer"
+            ></textarea>
+
+            <br><br>
+
+            <button type="submit">
+                Save Question
+            </button>
+
+            <a href="{{ url_for('viva') }}">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

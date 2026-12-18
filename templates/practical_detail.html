@@ -1,0 +1,103 @@
+
+{% extends "layout.html" %}
+
+{% block title %}
+Practical Details | PracPilot
+{% endblock %}
+
+{% block content %}
+
+<header class="dashboard-header">
+
+    <div>
+        <p class="eyebrow">PRACTICAL DETAILS</p>
+
+        <h1>{{ practical.title }}</h1>
+
+        <p class="subtitle">
+            Subject: {{ practical.subject_name }}
+        </p>
+    </div>
+
+</header>
+
+
+<section class="dashboard-section">
+
+    <div class="action-card">
+
+        <h3>Objective</h3>
+        <p>{{ practical.objective or "Not added yet." }}</p>
+
+        <hr>
+
+        <h3>Theory</h3>
+        <p>{{ practical.theory or "Not added yet." }}</p>
+
+        <hr>
+
+        <h3>Procedure</h3>
+        <p>{{ practical.procedure or "Not added yet." }}</p>
+
+        <hr>
+
+        <h3>Observations</h3>
+        <p>{{ practical.observations or "Not added yet." }}</p>
+
+        <hr>
+
+        <h3>Result</h3>
+        <p>{{ practical.result or "Not added yet." }}</p>
+
+        <hr>
+
+        <h3>Status: {{ practical.status|title }}</h3>
+
+        <div class="subject-actions">
+
+            <a href="{{ url_for('edit_practical',
+                                practical_id=practical.id) }}">
+                Edit
+            </a>
+
+            <form method="POST"
+                  action="{{ url_for('change_practical_status',
+                                     practical_id=practical.id) }}">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <button type="submit">
+                    {% if practical.status == "pending" %}
+                        Mark Completed
+                    {% else %}
+                        Mark Pending
+                    {% endif %}
+                </button>
+
+            </form>
+
+            <form method="POST"
+                  action="{{ url_for('delete_practical',
+                                     practical_id=practical.id) }}"
+                  onsubmit="return confirm('Are you sure you want to delete this practical?');">
+                  
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit">
+                    Delete
+                </button>
+
+            </form>
+
+        </div>
+
+        <br>
+
+        <a href="{{ url_for('practicals') }}">
+            Back to Practicals
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

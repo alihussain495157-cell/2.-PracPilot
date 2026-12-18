@@ -1,0 +1,88 @@
+
+{% extends "layout.html" %}
+
+{% block title %}
+Add Subject | PracPilot
+{% endblock %}
+
+{% block content %}
+
+<header class="dashboard-header">
+
+    <div>
+        <p class="eyebrow">SUBJECT MANAGEMENT</p>
+
+        <h1>Add New Subject</h1>
+
+        <p class="subtitle">
+            Enter your academic subject details.
+        </p>
+    </div>
+
+</header>
+
+
+<section class="dashboard-section">
+
+    <div class="action-card">
+
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            
+            <label>Subject Name</label>
+
+            <input
+                type="text"
+                name="name"
+                placeholder="e.g. Programming Fundamentals"
+                maxlength="100"
+                required
+            >
+
+            <br><br>
+
+            <label>Subject Code</label>
+
+            <input
+                type="text"
+                name="code"
+                placeholder="e.g. CS101"
+            >
+
+            <br><br>
+
+            <label>Semester</label>
+
+            <input
+                type="text"
+                name="semester"
+                placeholder="e.g. 1st Semester"
+            >
+
+            <br><br>
+
+            <label>Description</label>
+
+            <textarea
+                name="description"
+                placeholder="Enter subject description"
+                rows="4"
+            ></textarea>
+
+            <br><br>
+
+            <button type="submit">
+                Save Subject
+            </button>
+
+            <a href="{{ url_for('subjects') }}">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

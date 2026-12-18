@@ -1,0 +1,146 @@
+
+{% extends "layout.html" %}
+
+{% block title %}
+Add Practical | PracPilot
+{% endblock %}
+
+{% block content %}
+
+<header class="dashboard-header">
+
+    <div>
+        <p class="eyebrow">PRACTICAL MANAGEMENT</p>
+
+        <h1>Add New Practical</h1>
+
+        <p class="subtitle">
+            Enter your practical details.
+        </p>
+    </div>
+
+</header>
+
+
+<section class="dashboard-section">
+
+    <div class="action-card">
+
+        {% if subjects %}
+
+            <form method="POST">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+
+                <label>Select Subject</label>
+
+                <select name="subject_id" required>
+
+                    <option value="">Choose a subject</option>
+
+                    {% for subject in subjects %}
+
+                        <option value="{{ subject.id }}">
+                            {{ subject.name }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <br><br>
+
+                <label>Practical Title</label>
+
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="e.g. Introduction to C++"
+                    maxlength="150"
+                    required
+                >
+
+                <br><br>
+
+                <label>Objective</label>
+
+                <textarea
+                    name="objective"
+                    rows="3"
+                    placeholder="What is the objective?"
+                ></textarea>
+
+                <br><br>
+
+                <label>Theory</label>
+
+                <textarea
+                    name="theory"
+                    rows="4"
+                    placeholder="Write practical theory"
+                ></textarea>
+
+                <br><br>
+
+                <label>Procedure</label>
+
+                <textarea
+                    name="procedure"
+                    rows="4"
+                    placeholder="Write the procedure"
+                ></textarea>
+
+                <br><br>
+
+                <label>Observations</label>
+
+                <textarea
+                    name="observations"
+                    rows="3"
+                    placeholder="Enter observations"
+                ></textarea>
+
+                <br><br>
+
+                <label>Result</label>
+
+                <textarea
+                    name="result"
+                    rows="3"
+                    placeholder="Enter practical result"
+                ></textarea>
+
+                <br><br>
+
+                
+
+                <button type="submit">
+                    Save Practical
+                </button>
+
+                <a href="{{ url_for('practicals') }}">
+                    Cancel
+                </a>
+
+            </form>
+
+        {% else %}
+
+            <h3>No subjects available</h3>
+
+            <p>
+                You must add a subject before creating a practical.
+            </p>
+
+            <a href="{{ url_for('add_subject') }}">
+                Add Subject
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

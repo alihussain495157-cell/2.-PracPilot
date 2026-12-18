@@ -1,0 +1,111 @@
+
+{% extends "layout.html" %}
+
+{% block title %}
+Subjects | PracPilot
+{% endblock %}
+
+{% block content %}
+
+<header class="dashboard-header">
+
+    <div>
+        <p class="eyebrow">YOUR ACADEMICS</p>
+
+        <h1>My Subjects</h1>
+
+        <p class="subtitle">
+            Manage all your academic subjects in one place.
+        </p>
+    </div>
+
+</header>
+
+
+<section class="dashboard-section">
+
+    <div class="section-heading">
+
+        <h2>All Subjects</h2>
+
+        <p>
+            Total Subjects: {{ subjects|length }}
+        </p>
+
+    </div>
+
+
+    <p>
+        <a href="{{ url_for('add_subject') }}">
+            + Add New Subject
+        </a>
+    </p>
+
+
+    {% if subjects %}
+
+        <div class="quick-actions">
+
+            {% for subject in subjects %}
+
+                <div class="action-card">
+
+                    <h3>{{ subject.name }}</h3>
+
+                    <p>
+                        Subject Code:
+                        {{ subject.code or "Not added" }}
+                    </p>
+
+                    <p>
+                        Semester:
+                        {{ subject.semester or "Not added" }}
+                    </p>
+
+                    <p>
+                        {{ subject.description or "No description available." }}
+                    </p>
+
+         <div class="subject-actions">
+
+         <a href="{{ url_for('edit_subject',
+             subject_id=subject.id) }}">
+             Edit
+          </a>
+
+          <form method="POST"
+           action="{{ url_for('delete_subject',
+             subject_id=subject.id) }}">
+
+             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+             <button type="submit">
+                         Delete
+              </button>
+         </form>
+
+         </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <h3>No subjects added yet</h3>
+
+            <p>
+                Start by adding your first academic subject.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

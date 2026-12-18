@@ -1,0 +1,143 @@
+
+{% extends "layout.html" %}
+
+{% block title %}
+Viva Preparation | PracPilot
+{% endblock %}
+
+{% block content %}
+
+<header class="dashboard-header">
+
+    <div>
+        <p class="eyebrow">VIVA PREPARATION</p>
+
+        <h1>My Viva Questions</h1>
+
+        <p class="subtitle">
+            Prepare and organize questions for your practicals.
+        </p>
+    </div>
+
+</header>
+
+
+<section class="dashboard-section">
+
+    <div class="section-heading">
+        <h2>Your Practicals</h2>
+        <p>Total Practicals: {{ practicals|length }}</p>
+    </div>
+
+    {% if practicals %}
+
+        <div class="quick-actions">
+
+            {% for practical in practicals %}
+
+                <div class="action-card">
+
+                    <h3>{{ practical.title }}</h3>
+
+                    <p>
+                        Subject: {{ practical.subject_name }}
+                    </p>
+
+                    <a href="{{ url_for('add_viva_question',
+                                        practical_id=practical.id) }}">
+                        + Add Viva Question
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+            <h3>No practicals available</h3>
+            <p>Add a practical before creating viva questions.</p>
+            <a href="{{ url_for('add_practical') }}">
+                Add Practical
+            </a>
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+<section class="dashboard-section">
+
+    <div class="section-heading">
+        <h2>Saved Questions</h2>
+        <p>Total Questions: {{ questions|length }}</p>
+    </div>
+
+    {% if questions %}
+
+        <div class="quick-actions">
+
+            {% for item in questions %}
+
+                <div class="action-card">
+
+                    <p>
+                        <strong>Subject:</strong>
+                        {{ item.subject_name }}
+                    </p>
+
+                    <p>
+                        <strong>Practical:</strong>
+                        {{ item.practical_title }}
+                    </p>
+
+                    <h3>Q: {{ item.question }}</h3>
+
+                    <p>
+                        <strong>Answer:</strong>
+                        {{ item.answer or "No answer added yet." }}
+                    </p>
+
+                    <div class="subject-actions">
+
+                        <a href="{{ url_for('edit_viva_question',
+                                            question_id=item.id) }}">
+                            Edit
+                        </a>
+
+                        <form method="POST"
+                              action="{{ url_for('delete_viva_question',
+                                                 question_id=item.id) }}"
+                              onsubmit="return confirm('Delete this question?');">
+
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                            <button type="submit">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+            <h3>No viva questions added yet</h3>
+            <p>Your saved questions will appear here.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

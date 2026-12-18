@@ -1,0 +1,322 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Dashboard | PracPilot
+{% endblock %}
+
+{% block content %}
+
+<header class="dashboard-header">
+
+    <div>
+        <p class="eyebrow">YOUR WORKSPACE</p>
+
+        <h1>
+            Welcome back, {{ user.full_name }}!
+        </h1>
+
+        <p class="subtitle">
+            Manage your academic practicals and viva preparation.
+        </p>
+    </div>
+
+</header>
+
+
+<section class="stats-grid">
+
+    <div class="stat-card">
+
+        <span class="stat-label">Total Subjects</span>
+
+        <h2>{{ total_subjects }}</h2>
+
+        <p>Your registered subjects</p>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <span class="stat-label">Total Practicals</span>
+
+        <h2>{{ total_practicals }}</h2>
+
+        <p>Across all subjects</p>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <span class="stat-label">Completed</span>
+
+        <h2>{{ completed_practicals }}</h2>
+
+        <p>Finished practicals</p>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <span class="stat-label">Pending</span>
+
+        <h2>{{ pending_practicals }}</h2>
+
+        <p>Remaining practicals</p>
+
+    </div>
+
+</section>
+
+
+<section class="dashboard-section">
+
+    <div class="section-heading">
+
+        <div>
+            <h2>Recent Practicals</h2>
+
+            <p>Your latest academic activities.</p>
+        </div>
+
+    </div>
+
+
+    {% if recent_practicals %}
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Practical</th>
+                        <th>Subject</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for practical in recent_practicals %}
+
+                        <tr>
+
+                            <td>{{ practical.title }}</td>
+
+                            <td>{{ practical.subject_name }}</td>
+
+                            <td>
+
+                                <span class="status-badge
+                                    {{ practical.status }}">
+
+                                    {{ practical.status|capitalize }}
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <h3>No practicals yet</h3>
+
+            <p>
+                Your practical activities will appear here
+                once you start adding them.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+<section class="dashboard-section">
+
+    <div class="section-heading">
+
+        <div>
+            <h2>Quick Overview</h2>
+
+            <p>Your academic workspace is ready.</p>
+        </div>
+
+    </div>
+
+    <div class="quick-actions">
+
+        <div class="action-card">
+
+            <h3>Manage Subjects</h3>
+
+            <p>
+                Organize your academic subjects.
+            </p>
+
+            <span class="coming-soon">
+                Coming next
+            </span>
+
+        </div>
+
+
+        <div class="action-card">
+
+            <h3>Manage Practicals</h3>
+
+            <p>
+                Keep your practical records organized.
+            </p>
+
+            <span class="coming-soon">
+                Coming next
+            </span>
+
+        </div>
+
+
+        <div class="action-card">
+
+            <h3>Viva Preparation</h3>
+
+            <p>
+                Organize questions and answers.
+            </p>
+
+            <span class="coming-soon">
+                Coming next
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="dashboard-section">
+
+    <div class="section-heading">
+        <h2>Quick Actions</h2>
+        <p>Manage your academic work</p>
+    </div>
+
+    <div class="quick-actions">
+
+        <div class="action-card">
+
+            <h3>Subjects</h3>
+
+            <p>
+                Total Subjects: {{ total_subjects }}
+            </p>
+
+            <a href="{{ url_for('subjects') }}">
+                Manage Subjects
+            </a>
+
+        </div>
+
+
+        <div class="action-card">
+
+            <h3>Practicals</h3>
+
+            <p>
+                Total Practicals: {{ total_practicals }}
+            </p>
+
+            <p>
+                Completed: {{ completed_practicals }}
+            </p>
+
+            <p>
+                Pending: {{ pending_practicals }}
+            </p>
+
+            <a href="{{ url_for('practicals') }}">
+                Manage Practicals
+            </a>
+
+        </div>
+
+
+        <div class="action-card">
+
+            <h3>Viva Preparation</h3>
+
+            <p>
+                Total Questions: {{ total_viva_questions }}
+            </p>
+
+            <a href="{{ url_for('viva') }}">
+                Prepare Viva
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="dashboard-section">
+
+    <div class="section-heading">
+        <h2>Recent Viva Questions</h2>
+    </div>
+
+    {% if recent_viva_questions %}
+
+        {% for item in recent_viva_questions %}
+
+            <div class="action-card">
+
+                <h3>{{ item.question }}</h3>
+
+                <p>
+                    Practical: {{ item.practical_title }}
+                </p>
+
+                <a href="{{ url_for('viva') }}">
+                    View All Questions
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <h3>No Viva Questions Yet</h3>
+
+            <p>
+                Your recently added viva questions will appear here.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+{% endblock %}
