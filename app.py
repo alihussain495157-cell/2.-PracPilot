@@ -58,7 +58,8 @@ def create_app():
             if not validate_csrf_token(token):
                 return "CSRF token missing or invalid.", 400
 
-    os.makedirs(app.instance_path, exist_ok=True)
+    if not app.config.get("DATABASE_URL"):
+        os.makedirs(app.instance_path, exist_ok=True)
 
     app.teardown_appcontext(close_db)
 
