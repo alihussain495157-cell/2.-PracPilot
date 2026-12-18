@@ -14,7 +14,8 @@ def app(tmp_path):
     app.config.update(
         TESTING=True,
         SECRET_KEY="test-secret-key",
-        DATABASE=str(tmp_path / "test.db")
+        DATABASE=str(tmp_path / "test.db"),
+        DATABASE_URL=None
     )
 
     with app.app_context():

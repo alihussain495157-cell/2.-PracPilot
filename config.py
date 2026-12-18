@@ -11,6 +11,8 @@ class Config:
 
     DEBUG = os.environ.get("FLASK_DEBUG", "false").lower() == "true"
 
+    DATABASE_URL = os.environ.get("DATABASE_URL")
+    
     # Session security
     PERMANENT_SESSION_LIFETIME = 3600
     SESSION_COOKIE_HTTPONLY = True

@@ -127,18 +127,21 @@ def create_app():
                     password_hash = generate_password_hash(password)
 
                     cursor = db.execute(
-                        """
-                        INSERT INTO users (full_name, email, password_hash)
-                        VALUES (?, ?, ?)
-                        """,
-                        (full_name, email, password_hash)
-                    )
+                       """
+                       INSERT INTO users (full_name, email, password_hash)
+                       VALUES (?, ?, ?)
+                       RETURNING id
+                       """,
+                       (full_name, email, password_hash)
+                     )
+
+                    user_id = cursor.fetchone()["id"]
 
                     db.commit()
 
                     session.clear()
                     session.permanent = True
-                    session["user_id"] = cursor.lastrowid
+                    session["user_id"] = user_id
 
                     flash("Account created successfully!", "success")
 
